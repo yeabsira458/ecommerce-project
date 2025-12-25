@@ -1,7 +1,6 @@
-import React from 'react'
 import './header.css'
 import './HomePage.css'
-export default function HomePage() {
+export function HomePage() {
   return (
     <>
         <div className="header">
