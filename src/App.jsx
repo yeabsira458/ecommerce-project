@@ -8,7 +8,7 @@ function App() {
     <>
     <Routes> 
    <Route index element={<HomePage />} />
-     <Route path='checkout' element={<div>Test cheek page </div>} /> 
+     <Route path='checkout'element={<CheekoutPage/>} /> 
        </Routes>
     
     </>
