@@ -2,7 +2,13 @@ import{Header} from './components/Header';
 import { products } from '../../starting-code/data/products'; 
 import './HomePage.css'
 export function HomePage() {
-  return (
+  fetch ('http://localhost:3000/api/products').then((response)=>{
+    return response.json()
+  })
+  .then((data)=>{
+        console.log(data);
+      })
+  return ( 
     <>
     <title>ECOMMERCE PROJECT</title>
     <Header/>
