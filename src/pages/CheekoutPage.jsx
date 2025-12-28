@@ -1,9 +1,20 @@
 import './checkoutpage.css'
 import './checkout-header.css'
 import { formatMoney } from '../utils/money';
+import axios from 'axios';
+import { useEffect,useState } from 'react';
 
 
 export  function CheekoutPage ({cart}) {
+ const [deliveryOptions,setDeliveryOptions]=useState([]);
+
+  useEffect(()=>{
+    axios.get('/api/Deliver-options')
+    .then((response)=>{
+      setDeliveryOptions(response.data);
+    })
+  },[]);
+
   return (
     <>
         <title>Checkout</title>
@@ -49,11 +60,12 @@ export  function CheekoutPage ({cart}) {
                   {cartItem.product.name}
                 </div>
                 <div className="product-price">
-                  {  formatMoney(cartItem.product.priceCents)}
+                  {formatMoney(cartItem.product.priceCents)}
+                  {console.log(cartItem.product.priceCents)}
                 </div>
                 <div className="product-quantity">
                   <span>
-                    Quantity: <span className="quantity-label"> {cartItem.quantity} </span>
+                    Quantity: <span className="quantity-label"> {cartItem.quantity}  </span>
                   </span>
                   <span className="update-quantity-link link-primary">
                     Update
