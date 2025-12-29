@@ -6,20 +6,31 @@ import axios from 'axios';
 import { useEffect,useState } from 'react';
 
 
-export  function CheekoutPage ({cart}) {
+export  function  CheekoutPage({cart}) {
  const [deliveryOptions,setDeliveryOptions]=useState([]);
   const [paymentSummary,setPaymentSummary]=useState(null);
 
-  useEffect(()=>{
-    axios.get('/api/Deliver-options?expand=estimatedDeliveryTime')
-    .then((response)=>{
-      setDeliveryOptions(response.data);
-    });
+ useEffect(() => {
+    // 1. Fetch Delivery Options
+    axios.get('/api/delivery-options?expand=estimatedDeliveryTime')
+      .then((response) => {
+        console.log("Delivery Options received:", response.data);
+        setDeliveryOptions(response.data);
+      })
+      .catch((err) => {
+        console.error("Error fetching delivery options:", err);
+        setDeliveryOptions([]); // Set to empty array so .length doesn't crash
+      });
+
+    // 2. Fetch Payment Summary
     axios.get('/api/payment-summary')
-    .then((response)=>{
-      setPaymentSummary(response.data);
-    })
-  },[]);
+      .then((response) => {
+        setPaymentSummary(response.data);
+      })
+      .catch((err) => {
+        console.error("Error fetching payment summary:", err);
+      });
+  }, []);
 
   return (
     <>
@@ -58,7 +69,7 @@ export  function CheekoutPage ({cart}) {
     <div key={cartItem.productId}
     className="cart-item-container">
             <div className="delivery-date">
-              Delivery date: {dayjs.Dayjs(selecteDeliveryOption.estimatedDeliveryTimeMS).format('dddd,M D')}
+              Delivery date: {dayjs(selecteDeliveryOption.estimatedDeliveryTimeMS).format('dddd,M D')}
             </div>
 
             <div className="cart-item-details-grid">
