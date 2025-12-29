@@ -10,16 +10,19 @@ export function CheekoutPage({ cart }) {
   const [paymentSummary, setPaymentSummary] = useState(null);
 
   useEffect(() => {
-    axios.get('/api/delivery-options?expand=estimatedDeliveryTime')
-      .then((response) => setDeliveryOptions(response.data))
-      .catch((err) => {
-        console.error("Error fetching delivery options:", err);
-        setDeliveryOptions([]);
-      });
+    const fechCheekoutData= async ()=>{
+       let response= await axios.get('/api/delivery-options?expand=estimatedDeliveryTime')
+       setDeliveryOptions(response.data);
 
-    axios.get('/api/payment-summary')
-      .then((response) => setPaymentSummary(response.data))
+    };
+   const paymentsummary= async ()=>{
+     let response= await axios.get('/api/payment-summary')
+      setPaymentSummary(response.data)
       .catch((err) => console.error("Error fetching payment summary:", err));
+   }
+    
+    fechCheekoutData();
+    paymentsummary();
   }, []);
 
   return (
