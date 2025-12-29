@@ -2,10 +2,10 @@ import { Routes, Route } from 'react-router';
 // Changed to react-router-dom
 import { useEffect,useState } from 'react';
 import axios from 'axios';
-import { HomePage } from './pages/HomePage';
-import { CheekoutPage } from './pages/CheekoutPage'; // Added missing import
+import { HomePage } from './pages/home/HomePage';
+import { CheekoutPage } from './pages/cheekout/CheekoutPage'; // Added missing import
 import './App.css';
-import { OrdersPage } from './pages/OrdersPAge';  
+import { OrdersPage } from './pages/orders/OrdersPage';  
 function App() {
     const [cart,setCart]=useState([]);
 
